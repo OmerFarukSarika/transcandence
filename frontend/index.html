@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Micro Blog</title>
+    <style>
+      body {
+        margin: 0;
+        background: #080d14; /* React CSS'i yüklenene kadar anında karanlık mod! */
+        color: #f8fafc;
+        min-height: 100vh;
+      }
+      .initial-loader {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        width: 100vw;
+      }
+      .logo-pulse {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: rgba(59, 130, 246, 0.2);
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+        animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.5; transform: scale(1.2); }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <!-- React Motoru uyanana kadar ekranda kalacak şık karşılama -->
+      <div class="initial-loader">
+        <div class="logo-pulse"></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

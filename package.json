@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "@nestjs-modules/mailer": "^2.3.4",
+    "@nestjs/platform-socket.io": "^11.1.17",
+    "@nestjs/websockets": "^11.1.17",
+    "chart.js": "^4.5.1",
+    "lucide-react": "^0.577.0",
+    "nodemailer": "^8.0.4",
+    "openai": "^6.29.0",
+    "react-chartjs-2": "^5.3.1",
+    "recharts": "^3.8.0",
+    "socket.io": "^4.8.3",
+    "sonner": "^2.0.7"
+  },
+  "devDependencies": {
+    "@types/nodemailer": "^7.0.11"
+  }
+}

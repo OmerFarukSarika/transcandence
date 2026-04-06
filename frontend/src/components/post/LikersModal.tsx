@@ -1,0 +1,97 @@
+import ReactDOM from 'react-dom'
+import { AnimatePresence, motion } from 'framer-motion'
+import { useNavigate } from 'react-router-dom'
+import { getMediaUrl } from '../../lib/api'
+import type { Author } from '../../types/post'
+
+interface LikersModalProps {
+  isOpen: boolean
+  onClose: () => void
+  likers: Author[]
+  loading: boolean
+  count: number
+}
+
+export default function LikersModal({ isOpen, onClose, likers, loading, count }: LikersModalProps) {
+  const navigate = useNavigate()
+
+  return ReactDOM.createPortal(
+    <AnimatePresence>
+      {isOpen && (
+        <div
+          className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+          onClick={onClose}
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 40, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 40, scale: 0.97 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+            onClick={e => e.stopPropagation()}
+            className="w-full max-w-sm overflow-hidden rounded-2xl bg-[var(--color-surface-dark)] border border-[var(--color-border-glow)] shadow-2xl cursor-default"
+          >
+            {/* Modal Header */}
+            <div className="flex items-center justify-between border-b border-[var(--color-border-glow)] px-5 py-4">
+              <div className="flex items-center gap-2">
+                <span className="text-rose-400 text-lg">♥</span>
+                <h2 className="font-bold text-white text-base">Beğenenler</h2>
+                <span className="text-sm text-slate-400 font-medium">{count.toLocaleString('tr-TR')}</span>
+              </div>
+              <button
+                onClick={onClose}
+                className="rounded-full p-1.5 text-slate-400 hover:text-white hover:bg-[var(--color-surface-hover)] transition-colors"
+              >
+                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            {/* Content */}
+            <div className="max-h-72 overflow-y-auto">
+              {loading ? (
+                <div className="flex flex-col gap-3 p-4">
+                  {[1, 2, 3].map(i => (
+                    <div key={i} className="flex items-center gap-3">
+                      <div className="h-10 w-10 rounded-full bg-slate-800 animate-pulse" />
+                      <div className="flex-1 space-y-1.5">
+                        <div className="h-3 w-24 bg-slate-700 rounded animate-pulse" />
+                        <div className="h-3 w-16 bg-slate-800 rounded animate-pulse" />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : likers.length === 0 ? (
+                <div className="py-10 text-center text-slate-500 text-sm">Henüz beğenen yok.</div>
+              ) : (
+                <div className="divide-y divide-[var(--color-border-glow)]">
+                  {likers.map(liker => (
+                    <div
+                      key={liker.id}
+                      className="flex items-center gap-3 px-5 py-3 hover:bg-[var(--color-surface-hover)]/30 cursor-pointer transition-colors"
+                      onClick={() => { onClose(); navigate('/profile/' + liker.nickname) }}
+                    >
+                      <img
+                        src={getMediaUrl(liker.avatar_url)}
+                        alt={liker.username}
+                        className="h-10 w-10 rounded-full border border-[var(--color-border-glow)] object-cover bg-slate-800"
+                      />
+                      <div className="flex-1 min-w-0">
+                        <p className="font-semibold text-white text-sm truncate">{liker.username}</p>
+                        <p className="text-slate-400 text-xs truncate">@{liker.nickname}</p>
+                      </div>
+                      <svg className="h-4 w-4 text-slate-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>,
+    document.body
+  )
+}

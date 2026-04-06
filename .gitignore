@@ -1,0 +1,36 @@
+# =========================================
+# ft_transcendence - Kök .gitignore
+# =========================================
+
+# Bağımlılıklar (Tüm alt klasörlerdeki node_modules'leri engeller)
+node_modules/
+
+# Derleme Çıktıları
+dist/
+build/
+.temp/
+.tmp/
+
+# Çevre Değişkenleri (Şifreler)
+.env
+.env.*
+!.env.example
+
+# Loglar ve İşletim Sistemi Dosyaları
+*.log
+npm-debug.log*
+.DS_Store
+.vscode/
+.idea/
+
+# Kapsama ve Test Çıktıları
+coverage/
+.nyc_output/
+
+# Yüklenen Kullanıcı Dosyaları
+/backend/uploads/
+
+# SSL Sertifikaları (özel anahtar asla git'e eklenmemeli)
+nginx/ssl/*.pem
+nginx/ssl/*.key
+nginx/ssl/*.crt
